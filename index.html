@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cómo varía la tasa de reservas no completadas según la antelación en dos hoteles portugueses.">
+  <title>Una reserva no es una llegada - PEC 3</title>
+  <link rel="stylesheet" href="assets/style.css?v=9">
+  <script src="assets/data.js?v=2" defer></script>
+  <script src="assets/script.js?v=9" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="contenedor barra-pagina">
+      <a class="marca" href="#inicio">PEC 3 <span>- Visualización de Datos</span></a>
+    </div>
+  </header>
+  <main id="contenido">
+    <section class="inicio" id="inicio" aria-labelledby="titulo">
+      <div class="contenedor inicio-contenido">
+        <p class="etiqueta">MU en Ingeniería Informática</p>
+        <h1 id="titulo">Una reserva no es una llegada</h1>
+        <p class="subtitulo">Entre julio de 2015 y agosto de 2017, <strong>44.224 de 119.390 reservas</strong> quedaron sin completar en dos hoteles portugueses. ¿Qué cambia cuando se reserva con más tiempo?</p>
+        <nav aria-label="Recorrido de la historia">
+          <ul class="enlaces">
+            <li><a href="#resultados">¿Qué cambia según el plazo?<span>Compara el hotel urbano de Lisboa y el resort del Algarve.</span></a></li>
+            <li><a href="#comparacion-2016">¿Se mantiene en 2016?<span>Compara los dos plazos en el único año completo.</span></a></li>
+            <li><a href="#conclusion">¿Qué mirar antes de estimar las llegadas?<span>Del número de reservas a una previsión más prudente.</span></a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <div class="contenedor relato">
+      <section id="contexto" aria-labelledby="contexto-titulo">
+        <h2 id="contexto-titulo">De cada 100 reservas, 37 no llegaron a completarse</h2>
+        <p>Imagina que preparas las llegadas del hotel. De las reservas que tienes en la lista, ¿cuántas acabarán en una estancia? Algunas se cancelan. En otras, el huésped no cancela, pero tampoco se presenta.</p>
+        <figure class="tarjeta-grafico">
+          <figcaption>Resultado de las 119.390 reservas</figcaption>
+          <div id="outcome-chart" class="chart-host"></div>
+          <ul class="outcome-key" id="outcome-key" aria-label="Resultados y número de reservas"></ul>
+        </figure>
+        <p>La <strong>tasa de reservas no completadas</strong> es el porcentaje de reservas de cada grupo que se cancelaron o en las que el huésped no se presentó. En conjunto fue del <strong>37,0 %</strong>. ¿Será igual para quien reservó ayer que para quien lo hizo hace seis meses?</p>
+      </section>
+
+      <section id="resultados" aria-labelledby="resultados-titulo">
+        <h2 id="resultados-titulo">La tasa fue mayor entre quienes reservaron con meses de margen</h2>
+        <p>Pensemos en dos reservas con la misma fecha de llegada. Una se hizo unos días antes y la otra se hizo meses atrás. Las barras ordenan las reservas por ese margen. Al cambiar de hotel, la escala se mantiene y puedes comparar los mismos plazos.</p>
+        <figure class="tarjeta-grafico">
+          <figcaption>Tasa de reservas no completadas según la antelación</figcaption>
+          <fieldset class="selector-hotel">
+            <legend>Elige un hotel</legend>
+            <label><input type="radio" name="hotel" value="City Hotel" checked> Urbano</label>
+            <label><input type="radio" name="hotel" value="Resort Hotel"> Resort</label>
+          </fieldset>
+          <div id="lead-chart" class="chart-host" aria-live="polite"></div>
+          <p class="nota">Los días se cuentan desde la reserva hasta la fecha de llegada prevista.</p>
+        </figure>
+        <p>En Lisboa, el <strong>12,2 %</strong> de las reservas de última semana acabó en cancelación o ausencia, frente al <strong>62,7 %</strong> de las hechas con 181-365 días de margen. En el Algarve también hay una diferencia, del <strong>6,5 %</strong> al <strong>41,3 %</strong>. El patrón aparece en los dos hoteles, con una brecha mayor en Lisboa.</p>
+      </section>
+
+      <section id="evolucion" aria-labelledby="evolucion-titulo">
+        <h2 id="evolucion-titulo">La tasa también cambia de un mes a otro</h2>
+        <p>Hasta aquí hemos juntado todo el periodo. Para ver cómo cambiaron las tasas a lo largo del calendario, miro 2016, el único año con los doce meses. Cada punto agrupa las reservas que tenían llegada prevista ese mes.</p>
+        <figure class="tarjeta-grafico">
+          <figcaption>Tasa de reservas no completadas por mes de llegada prevista - 2016</figcaption>
+          <ul class="outcome-key monthly-key" aria-label="Hoteles">
+            <li><i class="urban-key" aria-hidden="true"></i> Hotel urbano</li>
+            <li><i class="resort-key" aria-hidden="true"></i> Resort</li>
+          </ul>
+          <div id="monthly-chart" class="chart-host"></div>
+          <p class="nota">Las dos líneas reúnen reservas de todos los plazos de antelación.</p>
+        </figure>
+        <p>En julio los hoteles estaban cerca, con un <strong>33,3 %</strong> en Lisboa y un <strong>31,6 %</strong> en el Algarve. En octubre, Lisboa subió al <strong>46,1 %</strong> y el Algarve bajó al <strong>28,6 %</strong>. Con esas diferencias a lo largo del calendario, merece la pena volver a comparar los dos plazos dentro del mismo año.</p>
+      </section>
+
+      <section id="comparacion-2016" aria-labelledby="comparacion-titulo">
+        <h2 id="comparacion-titulo">La diferencia se mantiene al mirar solo 2016</h2>
+        <p>El círculo hueco indica la tasa de las reservas de última semana y el relleno, la de las hechas con 181-365 días de margen. La distancia entre los puntos muestra la diferencia en puntos porcentuales (p. p.). En la segunda fila de cada hotel se cuentan solo las llegadas previstas en 2016.</p>
+        <figure class="tarjeta-grafico tarjeta-contraste">
+          <figcaption>Tasa de reservas no completadas por plazo en todo el periodo y en 2016</figcaption>
+          <p class="nota clave-plazos"><span>0-7 días</span><span>181-365 días</span></p>
+          <div id="period-chart" class="chart-host"></div>
+        </figure>
+        <p>Al quedarnos con 2016, los puntos se acercan en ambos hoteles. La tasa sigue siendo mayor en el grupo de larga antelación. La distancia fue de <strong>45,0 puntos porcentuales en Lisboa</strong> y de <strong>29,2 en el Algarve</strong>.</p>
+      </section>
+
+      <section id="conclusion" aria-labelledby="conclusion-titulo">
+        <h2 id="conclusion-titulo">Qué mirar antes de contar con una llegada</h2>
+        <p>Imagina que trabajas en uno de estos hoteles y quieres calcular cuántos huéspedes llegarán. El número de reservas es un punto de partida, pero algunas se cancelarán o terminarán en una ausencia.</p>
+        <p>Los datos muestran que, en ambos hoteles, las reservas hechas con 181-365 días de antelación acabaron sin completarse con más frecuencia que las realizadas durante la última semana. Por eso, al revisar las llegadas previstas, conviene prestar atención a cuándo se hizo cada reserva y a qué hotel corresponde.</p>
+        <p>Esta historia describe lo que pasó en dos hoteles entre 2015 y 2017. Para saber por qué se cancelaron esas reservas o qué ocurriría al cambiar las condiciones, haría falta otro análisis.</p>
+      </section>
+
+    </div>
+  </main>
+  <noscript><p class="contenedor">Activa JavaScript para ver los gráficos.</p></noscript>
+</body>
+</html>
